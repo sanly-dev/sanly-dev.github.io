@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tk" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazar · Sanly Dev</title>
+<meta name="description" content="Nazar, Sanly Dev: SMS and email OTP infrastructure and school software for Turkmenistan.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="canonical" href="https://sanly-dev.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M20 42c0 4 5 6 12 6s12-2 12-7c0-10-24-5-24-15 0-5 5-7 12-7s11 2 12 6' fill='none' stroke='%23f5a524' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nazar · Sanly Dev">
+<meta property="og:description" content="SMS and email OTP infrastructure and school software for Turkmenistan.">
+<meta property="og:url" content="https://sanly-dev.github.io/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+<style>
+:root{--maxw:1080px;--r:14px;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="dark"]{--bg:#0b0d12;--bg2:#10131a;--card:#141824;--line:#232a3a;--text:#e8ebf2;--muted:#9aa4b8;--accent:#f5a524;--accent-ink:#1a1204;--chip:#1b2132}
+[data-theme="light"]{--bg:#f7f6f2;--bg2:#ffffff;--card:#ffffff;--line:#e3e0d6;--text:#16181d;--muted:#5b6475;--accent:#b8730a;--accent-ink:#ffffff;--chip:#f0eee6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:700;letter-spacing:.2px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{color:var(--accent);font-size:20px}
+.nav nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:14px}
+.nav nav a:hover{color:var(--text);background:var(--chip)}
+.ctl{display:flex;gap:6px;margin-left:8px}
+.ctl button,.ctl select{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:10px;height:36px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer}
+.ctl button{width:38px;padding:0;display:grid;place-items:center;font-size:17px}
+.ctl button:hover,.ctl select:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding:88px 0 56px}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.02em;max-width:18ch}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.meta b{display:block;color:var(--text);font-size:15px;font-weight:600}
+section{padding:56px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.card h3 i{color:var(--accent);font-size:22px}
+.card p{color:var(--muted);font-size:14.5px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--muted);align-self:flex-start}
+.badge.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:auto;padding-top:8px}
+.links a{font-size:13.5px;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.links a:hover{text-decoration:underline}
+.principles .card h3{font-size:16px}
+.stack{display:grid;gap:18px}
+.stack div>b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-family:var(--mono);font-size:13px;padding:6px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer a{color:var(--muted)}footer a:hover{color:var(--text)}
+@media (max-width:720px){.nav nav a.hide-m{display:none}.hero{padding:56px 0 40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i class="ri-code-s-slash-line" aria-hidden="true"></i><span>sanly-dev</span></a>
+    <nav aria-label="Main">
+      <a class="hide-m" href="#projects" data-i18n="nav_projects"></a>
+      <a class="hide-m" href="#approach" data-i18n="nav_approach"></a>
+      <a class="hide-m" href="#stack" data-i18n="nav_stack"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="ctl">
+      <select id="lang" aria-label="Language"><option value="tm">TM</option><option value="ru">RU</option><option value="en">EN</option></select>
+      <button id="theme" type="button" aria-label="Toggle theme"><i class="ri-contrast-2-line" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow" data-i18n="eyebrow"></div>
+    <h1 data-i18n="hero_title"></h1>
+    <p class="lead" data-i18n="hero_lead"></p>
+    <div class="cta">
+      <a class="btn primary" href="#projects"><i class="ri-folder-3-line" aria-hidden="true"></i><span data-i18n="cta_projects"></span></a>
+      <a class="btn" href="https://github.com/sanly-dev" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i><span>GitHub</span></a>
+      <a class="btn" href="https://otp.sanly.dev" rel="noopener"><i class="ri-shield-keyhole-line" aria-hidden="true"></i><span>OTP Sanly</span></a>
+    </div>
+    <div class="meta">
+      <div><b data-i18n="m1_v"></b><span data-i18n="m1_k"></span></div>
+      <div><b data-i18n="m2_v"></b><span data-i18n="m2_k"></span></div>
+      <div><b data-i18n="m3_v"></b><span data-i18n="m3_k"></span></div>
+    </div>
+  </div>
+
+  <section id="projects"><div class="wrap">
+    <h2 data-i18n="p_title"></h2>
+    <p class="sub" data-i18n="p_sub"></p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge live" data-i18n="st_prelaunch"></span>
+        <h3><i class="ri-message-3-line" aria-hidden="true"></i>OTP Sanly</h3>
+        <p data-i18n="p1"></p>
+        <div class="links"><a href="https://otp.sanly.dev" rel="noopener"><i class="ri-external-link-line" aria-hidden="true"></i>otp.sanly.dev</a></div>
+      </article>
+      <article class="card">
+        <span class="badge live" data-i18n="st_public"></span>
+        <h3><i class="ri-braces-line" aria-hidden="true"></i><span data-i18n="p2_t"></span></h3>
+        <p data-i18n="p2"></p>
+        <div class="links">
+          <a href="https://github.com/sanly-dev/otp-sanly-node" rel="noopener"><i class="ri-nodejs-line" aria-hidden="true"></i>Node.js</a>
+          <a href="https://github.com/sanly-dev/otp-sanly-php" rel="noopener"><i class="ri-code-line" aria-hidden="true"></i>PHP</a>
+          <a href="https://github.com/sanly-dev/otp-sanly-go" rel="noopener"><i class="ri-code-line" aria-hidden="true"></i>Go</a>
+          <a href="https://pypi.org/project/otp-sanly/" rel="noopener"><i class="ri-box-3-line" aria-hidden="true"></i>Python</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="badge" data-i18n="st_private"></span>
+        <h3><i class="ri-graduation-cap-line" aria-hidden="true"></i>Sanly Mekdep</h3>
+        <p data-i18n="p3"></p>
+      </article>
+      <article class="card">
+        <span class="badge" data-i18n="st_private"></span>
+        <h3><i class="ri-smartphone-line" aria-hidden="true"></i><span data-i18n="p4_t"></span></h3>
+        <p data-i18n="p4"></p>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="approach" class="principles"><div class="wrap">
+    <h2 data-i18n="a_title"></h2>
+    <p class="sub" data-i18n="a_sub"></p>
+    <div class="grid">
+      <div class="card"><h3><i class="ri-lock-2-line" aria-hidden="true"></i><span data-i18n="a1_t"></span></h3><p data-i18n="a1"></p></div>
+      <div class="card"><h3><i class="ri-translate-2" aria-hidden="true"></i><span data-i18n="a2_t"></span></h3><p data-i18n="a2"></p></div>
+      <div class="card"><h3><i class="ri-test-tube-line" aria-hidden="true"></i><span data-i18n="a3_t"></span></h3><p data-i18n="a3"></p></div>
+      <div class="card"><h3><i class="ri-git-merge-line" aria-hidden="true"></i><span data-i18n="a4_t"></span></h3><p data-i18n="a4"></p></div>
+    </div>
+  </div></section>
+
+  <section id="stack"><div class="wrap">
+    <h2 data-i18n="s_title"></h2>
+    <p class="sub" data-i18n="s_sub"></p>
+    <div class="stack">
+      <div><b data-i18n="s1"></b><div class="chips"><span>TypeScript</span><span>JavaScript</span><span>Kotlin</span><span>Go</span><span>PHP</span><span>Python</span></div></div>
+      <div><b data-i18n="s2"></b><div class="chips"><span>Next.js</span><span>Node.js</span><span>Prisma</span><span>PostgreSQL</span><span>Firebase</span></div></div>
+      <div><b data-i18n="s3"></b><div class="chips"><span>Vercel</span><span>GitHub Actions</span><span>WebAuthn</span><span>Cloudflare Turnstile</span><span>Android SDK</span></div></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <h2 data-i18n="c_title"></h2>
+    <p class="sub" data-i18n="c_sub"></p>
+    <div class="cta" style="margin-top:0">
+      <a class="btn primary" href="https://otp.sanly.dev" rel="noopener"><i class="ri-global-line" aria-hidden="true"></i><span>otp.sanly.dev</span></a>
+      <a class="btn" href="https://sanly.dev" rel="noopener"><i class="ri-earth-line" aria-hidden="true"></i><span>sanly.dev</span></a>
+      <a class="btn" href="https://github.com/sanly-dev" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i><span>github.com/sanly-dev</span></a>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> Sanly Dev</span>
+  <span data-i18n="foot"></span>
+</div></footer>
+
+<script>
+(function(){
+var T={
+tm:{nav_projects:"Taslamalar",nav_approach:"Çemeleşme",nav_stack:"Gurallar",nav_contact:"Habarlaşmak",
+eyebrow:"Sanly Dev · Türkmenistan",hero_title:"Türkmenistan üçin ygtybarly sanly ulgamlar gurýaryn.",
+hero_lead:"Men Nazar. SMS we e-poçta OTP tassyklama infrastrukturasyny we mekdep dolandyryş programmasyny gurýaryn we özüm ýöredýärin.",
+cta_projects:"Taslamalary gör",m1_v:"2",m1_k:"esasy önüm",m2_v:"4",m2_k:"resmi SDK dili",m3_v:"3 dil",m3_k:"türkmen, rus, iňlis",
+p_title:"Taslamalar",p_sub:"Hakyky ulanyş üçin gurlan önümler we açyk gural paketleri.",
+st_prelaunch:"Işe goýbermäge taýýarlanýar",st_public:"Açyk kod",st_private:"Ýapyk repozitor",
+p1:"Türkmenistanyň telefon belgilerine SMS we e-poçta arkaly bir gezeklik kod ibermek üçin API platformasy. SMS-ler Android enjamlaryndaky SIM-kartlar arkaly gidýär.",
+p2_t:"Resmi SDK-lar",p2:"OTP Sanly API-sini birnäçe minutda birikdirmek üçin dört dilde resmi kitaphana, üç dilli resminama bilen.",
+p3:"Mekdepler üçin dolandyryş programmasy: hasaplar we derejeler, sapak gatnaşygy, bahalar, täzelikler, ata-eneler bilen aragatnaşyk. Üç dilli.",
+p4_t:"Android SMS derweze programmasy",p4:"OTP Sanly SMS-lerini iberýän Android programmasy: iberilmedik SMS-leri gaýtadan synanyşýar we enjamy uzakdan dolandyrmaga mümkinçilik berýär.",
+a_title:"Çemeleşme",a_sub:"Her taslamada gaýtalanýan inženerçilik düzgünleri.",
+a1_t:"Howpsuzlyk ilki",a1:"Açarlar we parollar hash we şifrlenen görnüşde saklanýar, ýüzlenmeler serwerde çäklendirilýär, hasaplar passkey we iki basgançakly goranyş bilen goralyp bilner.",
+a2_t:"Üç dil başdan",a2:"Her täze ekran we habar türkmen, rus we iňlis dillerinde taýýarlanýar. Soňa goýulýan terjime ýok.",
+a3_t:"Barlag we synag",a3:"Serwer we ekran üçin awtomatik synaglar ýazylýar. Üýtgeşme birleşdirilmezden öň olar geçmeli.",
+a4_t:"Düzgünli iş",a4:"Her üýtgeşme aýry şahada, Pull Request arkaly girýär. Taryh we karar ýazgylary saklanýar.",
+s_title:"Gurallar",s_sub:"Häzir işleýän tehnologiýalar.",s1:"Dilleri",s2:"Esas gurallar",s3:"Infrastruktura we howpsuzlyk",
+c_title:"Habarlaşmak",c_sub:"Önümler we hyzmatlar barada maglumat resmi sahypalarda we GitHub-da.",foot:"Türkmenistan üçin gurulýar."},
+ru:{nav_projects:"Проекты",nav_approach:"Подход",nav_stack:"Стек",nav_contact:"Контакты",
+eyebrow:"Sanly Dev · Туркменистан",hero_title:"Создаю надёжные цифровые системы для Туркменистана.",
+hero_lead:"Я Назар. Разрабатываю и сам поддерживаю инфраструктуру SMS и email OTP-подтверждения и программу управления школой.",
+cta_projects:"Смотреть проекты",m1_v:"2",m1_k:"основных продукта",m2_v:"4",m2_k:"языка официальных SDK",m3_v:"3 языка",m3_k:"туркменский, русский, английский",
+p_title:"Проекты",p_sub:"Продукты для реального использования и открытые пакеты.",
+st_prelaunch:"Готовится к запуску",st_public:"Открытый код",st_private:"Закрытый репозиторий",
+p1:"API-платформа для отправки одноразовых кодов на номера Туркменистана по SMS и email. SMS уходят через SIM-карты на Android-устройствах.",
+p2_t:"Официальные SDK",p2:"Официальные библиотеки на четырёх языках для подключения API OTP Sanly за несколько минут, с документацией на трёх языках.",
+p3:"Программа управления школой: аккаунты и роли, посещаемость, оценки, новости, связь с родителями. На трёх языках.",
+p4_t:"Android-приложение SMS-шлюза",p4:"Android-приложение, которое отправляет SMS OTP Sanly: повторяет неотправленные SMS и позволяет удалённо управлять устройством.",
+a_title:"Подход",a_sub:"Инженерные правила, которые повторяются в каждом проекте.",
+a1_t:"Сначала безопасность",a1:"Ключи и пароли хранятся в хешированном и зашифрованном виде, запросы ограничиваются на сервере, аккаунты можно защитить passkey и двухфакторной аутентификацией.",
+a2_t:"Три языка с самого начала",a2:"Каждый новый экран и сообщение сразу готовятся на туркменском, русском и английском. Перевод не откладывается на потом.",
+a3_t:"Проверки и тесты",a3:"Для сервера и интерфейса пишутся автоматические тесты. Перед слиянием изменения должны их проходить.",
+a4_t:"Аккуратный процесс",a4:"Каждое изменение идёт в отдельной ветке через Pull Request. История и решения сохраняются.",
+s_title:"Инструменты",s_sub:"Технологии, которые используются сейчас.",s1:"Языки",s2:"Основные инструменты",s3:"Инфраструктура и безопасность",
+c_title:"Контакты",c_sub:"Информация о продуктах и услугах находится на официальных сайтах и в GitHub.",foot:"Создаётся для Туркменистана."},
+en:{nav_projects:"Projects",nav_approach:"Approach",nav_stack:"Stack",nav_contact:"Contact",
+eyebrow:"Sanly Dev · Turkmenistan",hero_title:"Building dependable digital systems for Turkmenistan.",
+hero_lead:"I'm Nazar. I build and run SMS and email OTP verification infrastructure and a school management platform.",
+cta_projects:"View projects",m1_v:"2",m1_k:"core products",m2_v:"4",m2_k:"official SDK languages",m3_v:"3 languages",m3_k:"Turkmen, Russian, English",
+p_title:"Projects",p_sub:"Products built for real use, and open source packages.",
+st_prelaunch:"Preparing for launch",st_public:"Open source",st_private:"Private repository",
+p1:"An API platform for sending one-time codes to Turkmenistan phone numbers by SMS and email. SMS messages go out through SIM cards in Android devices.",
+p2_t:"Official SDKs",p2:"Official libraries in four languages to connect the OTP Sanly API in minutes, with documentation in three languages.",
+p3:"A school management platform: accounts and roles, attendance, grades, news and parent communication. Available in three languages.",
+p4_t:"Android SMS gateway app",p4:"An Android app that sends OTP Sanly SMS messages: it retries unsent messages and lets the device be managed remotely.",
+a_title:"Approach",a_sub:"Engineering rules that repeat across every project.",
+a1_t:"Security first",a1:"Keys and passwords are stored hashed and encrypted, requests are rate limited on the server, and accounts can be protected with passkeys and two-factor authentication.",
+a2_t:"Three languages from day one",a2:"Every new screen and message ships in Turkmen, Russian and English together. Translation is never left for later.",
+a3_t:"Checks and tests",a3:"Automated tests are written for the server and the interface. Changes must pass them before they are merged.",
+a4_t:"Orderly workflow",a4:"Every change goes through its own branch and a pull request. History and decisions are kept on record.",
+s_title:"Stack",s_sub:"The technology in use today.",s1:"Languages",s2:"Core tools",s3:"Infrastructure and security",
+c_title:"Contact",c_sub:"Information about the products and services is on the official sites and on GitHub.",foot:"Built for Turkmenistan."}};
+var root=document.documentElement,store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function applyLang(l){if(!T[l])l='tm';root.lang=l==='tm'?'tk':l;document.querySelectorAll('[data-i18n]').forEach(function(el){var v=T[l][el.getAttribute('data-i18n')];if(v!==undefined)el.textContent=v});document.getElementById('lang').value=l;store.set('lang',l)}
+function applyTheme(t){root.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0b0d12':'#f7f6f2');store.set('theme',t)}
+var nav=(navigator.language||'').slice(0,2).toLowerCase();
+applyLang(store.get('lang')||({tk:'tm',ru:'ru',en:'en'}[nav])||'tm');
+applyTheme(store.get('theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+document.getElementById('lang').addEventListener('change',function(e){applyLang(e.target.value)});
+document.getElementById('theme').addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+window.__T=T;
+})();
+</script>
+</body>
+</html>
